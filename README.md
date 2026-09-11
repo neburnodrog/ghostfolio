@@ -151,6 +151,12 @@ docker compose -f docker/docker-compose.build.yml build
 docker compose -f docker/docker-compose.build.yml up -d
 ```
 
+To fill the placeholder secrets in `.env` and recreate the stack in one go, run the interactive wizard instead:
+
+```bash
+./scripts/setup-env.sh
+```
+
 #### Setup
 
 1. Open http://localhost:3333 in your browser

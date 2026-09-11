@@ -230,6 +230,9 @@ stage "Postgres password"
 say "Postgres reads this on first boot. DATABASE_URL in .env interpolates it."
 ask_or_generate POSTGRES_PASSWORD 16 "Postgres password:"
 write_env POSTGRES_PASSWORD "$POSTGRES_PASSWORD"
+# Compose interpolates env_file top to bottom, so DATABASE_URL must stay below
+# the POSTGRES_* values it references. write_env appends, which moves it last.
+write_env DATABASE_URL "$(_existing DATABASE_URL)"
 
 stage "Access token salt"
 say "Salts the security tokens users log in with. Changing it invalidates every existing token."
